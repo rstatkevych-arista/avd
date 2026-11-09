@@ -83,6 +83,23 @@ class ProfiledDataMixin(Protocol):
         )
 
     @cached_property
+    def mgmt_interface_settings(self: SharedUtilsProtocol) -> EosDesigns.MgmtInterfaceSettings:
+        """
+        Management interface settings with the node's `mgmt_interface_settings_profile` resolved and merged in.
+
+        If `mgmt_interface_settings_profile` is not defined, the root-level `mgmt_interface_settings` is returned.
+        """
+        if not self.node_config.mgmt_interface_settings_profile:
+            return self.inputs.mgmt_interface_settings
+
+        return resolve_profile(
+            self.inputs.mgmt_interface_settings,
+            self.inputs.mgmt_interface_settings_profiles,
+            self.node_config.mgmt_interface_settings_profile,
+            target_name="mgmt_interface_settings",
+        )
+
+    @cached_property
     def cv_settings(self: SharedUtilsProtocol) -> EosDesigns.CvSettings:
         """
         CloudVision settings with the node's `cv_settings_profile` resolved and merged in.

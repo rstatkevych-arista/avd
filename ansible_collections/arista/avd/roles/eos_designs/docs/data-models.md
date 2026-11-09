@@ -1110,6 +1110,48 @@ aaa_settings:
 schemas/avd_design/docs/tables/aaa-settings-profiles.md
 --8<--
 
+### Management interface settings profiles
+
+Management interface settings profiles can be selected from node type defaults, node groups, nodes, devices, or device profiles using `mgmt_interface_settings_profile`.
+Profiles without a `parent_profile` inherit from global `mgmt_interface_settings`; child profiles inherit their parent, and the chain falls back to global settings.
+Child profile values override matching values from their parent.
+
+```yaml
+mgmt_interface_settings:
+  vrf: MGMT
+
+mgmt_interface_settings_profiles:
+  - profile: shared_management
+    description: OUT_OF_BAND_MANAGEMENT
+    lldp:
+      transmit: true
+
+  - profile: leaf_management
+    parent_profile: shared_management
+    interface: Management0
+    vrf_routing: true
+
+l3leaf:
+  defaults:
+    mgmt_interface_settings_profile: leaf_management
+```
+
+The effective `mgmt_interface_settings` after applying profiles are:
+
+```yaml
+mgmt_interface_settings:
+  description: OUT_OF_BAND_MANAGEMENT
+  vrf: MGMT
+  interface: Management0
+  vrf_routing: true
+  lldp:
+    transmit: true
+```
+
+--8<--
+schemas/avd_design/docs/tables/management-interface-settings-profiles.md
+--8<--
+
 ### DNS
 
 --8<--

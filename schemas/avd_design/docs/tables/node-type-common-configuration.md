@@ -36,6 +36,7 @@
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;cv_tags_topology_type</samp>](## "<node_type_keys.key>.defaults.cv_tags_topology_type") | String |  |  |  | Device type that CloudVision should use when generating the Topology like "leaf", "spine", "core", "edge" or "member-leaf". |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;validation_profile</samp>](## "<node_type_keys.key>.defaults.validation_profile") | String |  |  |  | Name of the validation profile to apply to this device.<br>The profile must be defined under `validation_profiles`.<br>Validation profiles define requirements (e.g., hardware and logging) used by the `anta_runner` role during post-deployment validation. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;aaa_settings_profile</samp>](## "<node_type_keys.key>.defaults.aaa_settings_profile") | String |  |  | Min Length: 1 | Name of the AAA settings profile to apply to this device.<br>The profile must be defined under `aaa_settings_profiles`.<br>The selected profile settings will be merged over the general `aaa_settings`. |
+    | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;mgmt_interface_settings_profile</samp>](## "<node_type_keys.key>.defaults.mgmt_interface_settings_profile") | String |  |  | Min Length: 1 | Name of the management interface settings profile to apply to this device.<br>The profile must be defined under `mgmt_interface_settings_profiles`.<br>The selected profile settings will be merged over the general `mgmt_interface_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;cv_settings_profile</samp>](## "<node_type_keys.key>.defaults.cv_settings_profile") | String |  |  | Min Length: 1 | Name of the CloudVision settings profile to apply to this device.<br>The profile must be defined under `cv_settings_profiles`.<br>The selected profile settings will be merged over the general `cv_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;dns_settings_profile</samp>](## "<node_type_keys.key>.defaults.dns_settings_profile") | String |  |  | Min Length: 1 | Name of the DNS settings profile to apply to this device.<br>The profile must be defined under `dns_settings_profiles`.<br>The selected profile settings will be merged over the general `dns_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;ntp_settings_profile</samp>](## "<node_type_keys.key>.defaults.ntp_settings_profile") | String |  |  | Min Length: 1 | Name of the NTP settings profile to apply to this device.<br>The profile must be defined under `ntp_settings_profiles`.<br>The selected profile settings will be merged over the general `ntp_settings`. |
@@ -70,6 +71,7 @@
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cv_tags_topology_type</samp>](## "<node_type_keys.key>.node_groups.[].nodes.[].cv_tags_topology_type") | String |  |  |  | Device type that CloudVision should use when generating the Topology like "leaf", "spine", "core", "edge" or "member-leaf". |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;validation_profile</samp>](## "<node_type_keys.key>.node_groups.[].nodes.[].validation_profile") | String |  |  |  | Name of the validation profile to apply to this device.<br>The profile must be defined under `validation_profiles`.<br>Validation profiles define requirements (e.g., hardware and logging) used by the `anta_runner` role during post-deployment validation. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aaa_settings_profile</samp>](## "<node_type_keys.key>.node_groups.[].nodes.[].aaa_settings_profile") | String |  |  | Min Length: 1 | Name of the AAA settings profile to apply to this device.<br>The profile must be defined under `aaa_settings_profiles`.<br>The selected profile settings will be merged over the general `aaa_settings`. |
+    | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mgmt_interface_settings_profile</samp>](## "<node_type_keys.key>.node_groups.[].nodes.[].mgmt_interface_settings_profile") | String |  |  | Min Length: 1 | Name of the management interface settings profile to apply to this device.<br>The profile must be defined under `mgmt_interface_settings_profiles`.<br>The selected profile settings will be merged over the general `mgmt_interface_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cv_settings_profile</samp>](## "<node_type_keys.key>.node_groups.[].nodes.[].cv_settings_profile") | String |  |  | Min Length: 1 | Name of the CloudVision settings profile to apply to this device.<br>The profile must be defined under `cv_settings_profiles`.<br>The selected profile settings will be merged over the general `cv_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dns_settings_profile</samp>](## "<node_type_keys.key>.node_groups.[].nodes.[].dns_settings_profile") | String |  |  | Min Length: 1 | Name of the DNS settings profile to apply to this device.<br>The profile must be defined under `dns_settings_profiles`.<br>The selected profile settings will be merged over the general `dns_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ntp_settings_profile</samp>](## "<node_type_keys.key>.node_groups.[].nodes.[].ntp_settings_profile") | String |  |  | Min Length: 1 | Name of the NTP settings profile to apply to this device.<br>The profile must be defined under `ntp_settings_profiles`.<br>The selected profile settings will be merged over the general `ntp_settings`. |
@@ -100,6 +102,7 @@
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cv_tags_topology_type</samp>](## "<node_type_keys.key>.node_groups.[].cv_tags_topology_type") | String |  |  |  | Device type that CloudVision should use when generating the Topology like "leaf", "spine", "core", "edge" or "member-leaf". |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;validation_profile</samp>](## "<node_type_keys.key>.node_groups.[].validation_profile") | String |  |  |  | Name of the validation profile to apply to this device.<br>The profile must be defined under `validation_profiles`.<br>Validation profiles define requirements (e.g., hardware and logging) used by the `anta_runner` role during post-deployment validation. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aaa_settings_profile</samp>](## "<node_type_keys.key>.node_groups.[].aaa_settings_profile") | String |  |  | Min Length: 1 | Name of the AAA settings profile to apply to this device.<br>The profile must be defined under `aaa_settings_profiles`.<br>The selected profile settings will be merged over the general `aaa_settings`. |
+    | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mgmt_interface_settings_profile</samp>](## "<node_type_keys.key>.node_groups.[].mgmt_interface_settings_profile") | String |  |  | Min Length: 1 | Name of the management interface settings profile to apply to this device.<br>The profile must be defined under `mgmt_interface_settings_profiles`.<br>The selected profile settings will be merged over the general `mgmt_interface_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cv_settings_profile</samp>](## "<node_type_keys.key>.node_groups.[].cv_settings_profile") | String |  |  | Min Length: 1 | Name of the CloudVision settings profile to apply to this device.<br>The profile must be defined under `cv_settings_profiles`.<br>The selected profile settings will be merged over the general `cv_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dns_settings_profile</samp>](## "<node_type_keys.key>.node_groups.[].dns_settings_profile") | String |  |  | Min Length: 1 | Name of the DNS settings profile to apply to this device.<br>The profile must be defined under `dns_settings_profiles`.<br>The selected profile settings will be merged over the general `dns_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ntp_settings_profile</samp>](## "<node_type_keys.key>.node_groups.[].ntp_settings_profile") | String |  |  | Min Length: 1 | Name of the NTP settings profile to apply to this device.<br>The profile must be defined under `ntp_settings_profiles`.<br>The selected profile settings will be merged over the general `ntp_settings`. |
@@ -132,6 +135,7 @@
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cv_tags_topology_type</samp>](## "<node_type_keys.key>.nodes.[].cv_tags_topology_type") | String |  |  |  | Device type that CloudVision should use when generating the Topology like "leaf", "spine", "core", "edge" or "member-leaf". |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;validation_profile</samp>](## "<node_type_keys.key>.nodes.[].validation_profile") | String |  |  |  | Name of the validation profile to apply to this device.<br>The profile must be defined under `validation_profiles`.<br>Validation profiles define requirements (e.g., hardware and logging) used by the `anta_runner` role during post-deployment validation. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;aaa_settings_profile</samp>](## "<node_type_keys.key>.nodes.[].aaa_settings_profile") | String |  |  | Min Length: 1 | Name of the AAA settings profile to apply to this device.<br>The profile must be defined under `aaa_settings_profiles`.<br>The selected profile settings will be merged over the general `aaa_settings`. |
+    | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mgmt_interface_settings_profile</samp>](## "<node_type_keys.key>.nodes.[].mgmt_interface_settings_profile") | String |  |  | Min Length: 1 | Name of the management interface settings profile to apply to this device.<br>The profile must be defined under `mgmt_interface_settings_profiles`.<br>The selected profile settings will be merged over the general `mgmt_interface_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cv_settings_profile</samp>](## "<node_type_keys.key>.nodes.[].cv_settings_profile") | String |  |  | Min Length: 1 | Name of the CloudVision settings profile to apply to this device.<br>The profile must be defined under `cv_settings_profiles`.<br>The selected profile settings will be merged over the general `cv_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dns_settings_profile</samp>](## "<node_type_keys.key>.nodes.[].dns_settings_profile") | String |  |  | Min Length: 1 | Name of the DNS settings profile to apply to this device.<br>The profile must be defined under `dns_settings_profiles`.<br>The selected profile settings will be merged over the general `dns_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ntp_settings_profile</samp>](## "<node_type_keys.key>.nodes.[].ntp_settings_profile") | String |  |  | Min Length: 1 | Name of the NTP settings profile to apply to this device.<br>The profile must be defined under `ntp_settings_profiles`.<br>The selected profile settings will be merged over the general `ntp_settings`. |
@@ -164,6 +168,7 @@
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;cv_tags_topology_type</samp>](## "device_profiles.[].cv_tags_topology_type") | String |  |  |  | Device type that CloudVision should use when generating the Topology like "leaf", "spine", "core", "edge" or "member-leaf". |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;validation_profile</samp>](## "device_profiles.[].validation_profile") | String |  |  |  | Name of the validation profile to apply to this device.<br>The profile must be defined under `validation_profiles`.<br>Validation profiles define requirements (e.g., hardware and logging) used by the `anta_runner` role during post-deployment validation. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;aaa_settings_profile</samp>](## "device_profiles.[].aaa_settings_profile") | String |  |  | Min Length: 1 | Name of the AAA settings profile to apply to this device.<br>The profile must be defined under `aaa_settings_profiles`.<br>The selected profile settings will be merged over the general `aaa_settings`. |
+    | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;mgmt_interface_settings_profile</samp>](## "device_profiles.[].mgmt_interface_settings_profile") | String |  |  | Min Length: 1 | Name of the management interface settings profile to apply to this device.<br>The profile must be defined under `mgmt_interface_settings_profiles`.<br>The selected profile settings will be merged over the general `mgmt_interface_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;cv_settings_profile</samp>](## "device_profiles.[].cv_settings_profile") | String |  |  | Min Length: 1 | Name of the CloudVision settings profile to apply to this device.<br>The profile must be defined under `cv_settings_profiles`.<br>The selected profile settings will be merged over the general `cv_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;dns_settings_profile</samp>](## "device_profiles.[].dns_settings_profile") | String |  |  | Min Length: 1 | Name of the DNS settings profile to apply to this device.<br>The profile must be defined under `dns_settings_profiles`.<br>The selected profile settings will be merged over the general `dns_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;ntp_settings_profile</samp>](## "device_profiles.[].ntp_settings_profile") | String |  |  | Min Length: 1 | Name of the NTP settings profile to apply to this device.<br>The profile must be defined under `ntp_settings_profiles`.<br>The selected profile settings will be merged over the general `ntp_settings`. |
@@ -196,6 +201,7 @@
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;cv_tags_topology_type</samp>](## "devices.[].cv_tags_topology_type") | String |  |  |  | Device type that CloudVision should use when generating the Topology like "leaf", "spine", "core", "edge" or "member-leaf". |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;validation_profile</samp>](## "devices.[].validation_profile") | String |  |  |  | Name of the validation profile to apply to this device.<br>The profile must be defined under `validation_profiles`.<br>Validation profiles define requirements (e.g., hardware and logging) used by the `anta_runner` role during post-deployment validation. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;aaa_settings_profile</samp>](## "devices.[].aaa_settings_profile") | String |  |  | Min Length: 1 | Name of the AAA settings profile to apply to this device.<br>The profile must be defined under `aaa_settings_profiles`.<br>The selected profile settings will be merged over the general `aaa_settings`. |
+    | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;mgmt_interface_settings_profile</samp>](## "devices.[].mgmt_interface_settings_profile") | String |  |  | Min Length: 1 | Name of the management interface settings profile to apply to this device.<br>The profile must be defined under `mgmt_interface_settings_profiles`.<br>The selected profile settings will be merged over the general `mgmt_interface_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;cv_settings_profile</samp>](## "devices.[].cv_settings_profile") | String |  |  | Min Length: 1 | Name of the CloudVision settings profile to apply to this device.<br>The profile must be defined under `cv_settings_profiles`.<br>The selected profile settings will be merged over the general `cv_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;dns_settings_profile</samp>](## "devices.[].dns_settings_profile") | String |  |  | Min Length: 1 | Name of the DNS settings profile to apply to this device.<br>The profile must be defined under `dns_settings_profiles`.<br>The selected profile settings will be merged over the general `dns_settings`. |
     | [<samp>&nbsp;&nbsp;&nbsp;&nbsp;ntp_settings_profile</samp>](## "devices.[].ntp_settings_profile") | String |  |  | Min Length: 1 | Name of the NTP settings profile to apply to this device.<br>The profile must be defined under `ntp_settings_profiles`.<br>The selected profile settings will be merged over the general `ntp_settings`. |
@@ -326,6 +332,11 @@
         # The profile must be defined under `aaa_settings_profiles`.
         # The selected profile settings will be merged over the general `aaa_settings`.
         aaa_settings_profile: <str; length >=1>
+
+        # Name of the management interface settings profile to apply to this device.
+        # The profile must be defined under `mgmt_interface_settings_profiles`.
+        # The selected profile settings will be merged over the general `mgmt_interface_settings`.
+        mgmt_interface_settings_profile: <str; length >=1>
 
         # Name of the CloudVision settings profile to apply to this device.
         # The profile must be defined under `cv_settings_profiles`.
@@ -474,6 +485,11 @@
               # The selected profile settings will be merged over the general `aaa_settings`.
               aaa_settings_profile: <str; length >=1>
 
+              # Name of the management interface settings profile to apply to this device.
+              # The profile must be defined under `mgmt_interface_settings_profiles`.
+              # The selected profile settings will be merged over the general `mgmt_interface_settings`.
+              mgmt_interface_settings_profile: <str; length >=1>
+
               # Name of the CloudVision settings profile to apply to this device.
               # The profile must be defined under `cv_settings_profiles`.
               # The selected profile settings will be merged over the general `cv_settings`.
@@ -607,6 +623,11 @@
           # The profile must be defined under `aaa_settings_profiles`.
           # The selected profile settings will be merged over the general `aaa_settings`.
           aaa_settings_profile: <str; length >=1>
+
+          # Name of the management interface settings profile to apply to this device.
+          # The profile must be defined under `mgmt_interface_settings_profiles`.
+          # The selected profile settings will be merged over the general `mgmt_interface_settings`.
+          mgmt_interface_settings_profile: <str; length >=1>
 
           # Name of the CloudVision settings profile to apply to this device.
           # The profile must be defined under `cv_settings_profiles`.
@@ -748,6 +769,11 @@
           # The selected profile settings will be merged over the general `aaa_settings`.
           aaa_settings_profile: <str; length >=1>
 
+          # Name of the management interface settings profile to apply to this device.
+          # The profile must be defined under `mgmt_interface_settings_profiles`.
+          # The selected profile settings will be merged over the general `mgmt_interface_settings`.
+          mgmt_interface_settings_profile: <str; length >=1>
+
           # Name of the CloudVision settings profile to apply to this device.
           # The profile must be defined under `cv_settings_profiles`.
           # The selected profile settings will be merged over the general `cv_settings`.
@@ -888,6 +914,11 @@
         # The selected profile settings will be merged over the general `aaa_settings`.
         aaa_settings_profile: <str; length >=1>
 
+        # Name of the management interface settings profile to apply to this device.
+        # The profile must be defined under `mgmt_interface_settings_profiles`.
+        # The selected profile settings will be merged over the general `mgmt_interface_settings`.
+        mgmt_interface_settings_profile: <str; length >=1>
+
         # Name of the CloudVision settings profile to apply to this device.
         # The profile must be defined under `cv_settings_profiles`.
         # The selected profile settings will be merged over the general `cv_settings`.
@@ -1027,6 +1058,11 @@
         # The profile must be defined under `aaa_settings_profiles`.
         # The selected profile settings will be merged over the general `aaa_settings`.
         aaa_settings_profile: <str; length >=1>
+
+        # Name of the management interface settings profile to apply to this device.
+        # The profile must be defined under `mgmt_interface_settings_profiles`.
+        # The selected profile settings will be merged over the general `mgmt_interface_settings`.
+        mgmt_interface_settings_profile: <str; length >=1>
 
         # Name of the CloudVision settings profile to apply to this device.
         # The profile must be defined under `cv_settings_profiles`.

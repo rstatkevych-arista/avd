@@ -5154,6 +5154,34 @@ keys:
 
               When default-route acceptance is enabled, `ipv6_mgmt_gateway` and `ipv6_mgmt_destination_networks`
               are ignored.'
+  mgmt_interface_settings_profiles:
+    documentation_options:
+      table: management-interface-settings-profiles
+    type: list
+    primary_key: profile
+    description: 'List of management interface settings profiles that can be applied
+      to devices using `mgmt_interface_settings_profile` under node or device definitions.
+
+      Profiles support inheritance using `parent_profile`, allowing common management
+      interface settings to be shared and selectively overridden per profile.'
+    items:
+      type: dict
+      documentation_options:
+        table: management-interface-settings-profiles
+      $ref: eos_designs#/keys/mgmt_interface_settings
+      keys:
+        profile:
+          type: str
+          min_length: 1
+          required: true
+          description: Management interface settings profile name.
+        parent_profile:
+          type: str
+          min_length: 1
+          description: 'Inherit settings from a parent profile defined under `mgmt_interface_settings_profiles`.
+
+            The settings from this profile override settings inherited from the parent
+            profile.'
   mgmt_interface_vrf:
     documentation_options:
       table: management-interface-settings
@@ -15875,6 +15903,17 @@ $defs:
               The profile must be defined under `aaa_settings_profiles`.
 
               The selected profile settings will be merged over the general `aaa_settings`.'
+          mgmt_interface_settings_profile:
+            documentation_options:
+              table: node-type-common-configuration
+            type: str
+            min_length: 1
+            description: 'Name of the management interface settings profile to apply
+              to this device.
+
+              The profile must be defined under `mgmt_interface_settings_profiles`.
+
+              The selected profile settings will be merged over the general `mgmt_interface_settings`.'
           cv_settings_profile:
             documentation_options:
               table: node-type-common-configuration

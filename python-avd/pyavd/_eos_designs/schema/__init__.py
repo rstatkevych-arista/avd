@@ -13565,6 +13565,7 @@ class EosDesigns(EosDesignsRootModel):
             "digital_twin": {"type": DigitalTwin},
             "validation_profile": {"type": str},
             "aaa_settings_profile": {"type": str},
+            "mgmt_interface_settings_profile": {"type": str},
             "cv_settings_profile": {"type": str},
             "dns_settings_profile": {"type": str},
             "ntp_settings_profile": {"type": str},
@@ -14589,6 +14590,14 @@ class EosDesigns(EosDesignsRootModel):
         The selected profile settings will be merged over the general
         `aaa_settings`.
         """
+        mgmt_interface_settings_profile: str | None
+        """
+        Name of the management interface settings profile to apply to this device.
+        The profile must be
+        defined under `mgmt_interface_settings_profiles`.
+        The selected profile settings will be merged over
+        the general `mgmt_interface_settings`.
+        """
         cv_settings_profile: str | None
         """
         Name of the CloudVision settings profile to apply to this device.
@@ -14751,6 +14760,7 @@ class EosDesigns(EosDesignsRootModel):
                 digital_twin: DigitalTwin | UndefinedType = Undefined,
                 validation_profile: str | UndefinedType | None = Undefined,
                 aaa_settings_profile: str | UndefinedType | None = Undefined,
+                mgmt_interface_settings_profile: str | UndefinedType | None = Undefined,
                 cv_settings_profile: str | UndefinedType | None = Undefined,
                 dns_settings_profile: str | UndefinedType | None = Undefined,
                 ntp_settings_profile: str | UndefinedType | None = Undefined,
@@ -15491,6 +15501,12 @@ class EosDesigns(EosDesignsRootModel):
                        `aaa_settings_profiles`.
                        The selected profile settings will be merged over the general
                        `aaa_settings`.
+                    mgmt_interface_settings_profile:
+                       Name of the management interface settings profile to apply to this device.
+                       The profile must be
+                       defined under `mgmt_interface_settings_profiles`.
+                       The selected profile settings will be merged over
+                       the general `mgmt_interface_settings`.
                     cv_settings_profile:
                        Name of the CloudVision settings profile to apply to this device.
                        The profile must be defined under
@@ -19476,6 +19492,7 @@ class EosDesigns(EosDesignsRootModel):
             "digital_twin": {"type": DigitalTwin},
             "validation_profile": {"type": str},
             "aaa_settings_profile": {"type": str},
+            "mgmt_interface_settings_profile": {"type": str},
             "cv_settings_profile": {"type": str},
             "dns_settings_profile": {"type": str},
             "ntp_settings_profile": {"type": str},
@@ -20509,6 +20526,14 @@ class EosDesigns(EosDesignsRootModel):
         The selected profile settings will be merged over the general
         `aaa_settings`.
         """
+        mgmt_interface_settings_profile: str | None
+        """
+        Name of the management interface settings profile to apply to this device.
+        The profile must be
+        defined under `mgmt_interface_settings_profiles`.
+        The selected profile settings will be merged over
+        the general `mgmt_interface_settings`.
+        """
         cv_settings_profile: str | None
         """
         Name of the CloudVision settings profile to apply to this device.
@@ -20672,6 +20697,7 @@ class EosDesigns(EosDesignsRootModel):
                 digital_twin: DigitalTwin | UndefinedType = Undefined,
                 validation_profile: str | UndefinedType | None = Undefined,
                 aaa_settings_profile: str | UndefinedType | None = Undefined,
+                mgmt_interface_settings_profile: str | UndefinedType | None = Undefined,
                 cv_settings_profile: str | UndefinedType | None = Undefined,
                 dns_settings_profile: str | UndefinedType | None = Undefined,
                 ntp_settings_profile: str | UndefinedType | None = Undefined,
@@ -21419,6 +21445,12 @@ class EosDesigns(EosDesignsRootModel):
                        `aaa_settings_profiles`.
                        The selected profile settings will be merged over the general
                        `aaa_settings`.
+                    mgmt_interface_settings_profile:
+                       Name of the management interface settings profile to apply to this device.
+                       The profile must be
+                       defined under `mgmt_interface_settings_profiles`.
+                       The selected profile settings will be merged over
+                       the general `mgmt_interface_settings`.
                     cv_settings_profile:
                        Name of the CloudVision settings profile to apply to this device.
                        The profile must be defined under
@@ -31166,6 +31198,283 @@ class EosDesigns(EosDesignsRootModel):
                     ipv6: Subclass of AvdModel.
 
                 """
+
+    class MgmtInterfaceSettingsProfilesItem(AvdModel):
+        """Subclass of AvdModel."""
+
+        Shutdown: TypeAlias = Literal["true", "false", "auto"]
+
+        class Lldp(AvdModel):
+            """Subclass of AvdModel."""
+
+            _fields: ClassVar[dict] = {"transmit": {"type": bool}, "receive": {"type": bool}, "ztp_vlan": {"type": int}}
+            transmit: bool | None
+            """Enable LLDP transmission on the management interface."""
+            receive: bool | None
+            """Enable LLDP reception on the management interface."""
+            ztp_vlan: int | None
+            """VLAN ID advertised via LLDP for Zero Touch Provisioning (ZTP)."""
+
+            if TYPE_CHECKING:
+
+                def __init__(
+                    self,
+                    *,
+                    transmit: bool | UndefinedType | None = Undefined,
+                    receive: bool | UndefinedType | None = Undefined,
+                    ztp_vlan: int | UndefinedType | None = Undefined,
+                ) -> None:
+                    """
+                    Lldp.
+
+
+                    Subclass of AvdModel.
+
+                    Args:
+                        transmit: Enable LLDP transmission on the management interface.
+                        receive: Enable LLDP reception on the management interface.
+                        ztp_vlan: VLAN ID advertised via LLDP for Zero Touch Provisioning (ZTP).
+
+                    """
+
+        class Ipv4(AvdModel):
+            """Subclass of AvdModel."""
+
+            _fields: ClassVar[dict] = {"default_dhcp": {"type": bool, "default": False}, "dhcp_accept_default_route": {"type": bool, "default": True}}
+            default_dhcp: bool
+            """
+            Use DHCP (Dynamic Host Configuration Protocol) for IPv4 management addressing when the node's
+            `mgmt_ip` is unset.
+            An explicit node `mgmt_ip`, including `dhcp`, takes precedence.
+
+            Default value: `False`
+            """
+            dhcp_accept_default_route: bool
+            """
+            Accept the default route learned through DHCP.
+            When node `mgmt_ip` is set to `dhcp`, this also
+            requires `avd_design_future.accept_dhcp_default_route_for_mgmt_ip_dhcp: true`.
+            That requirement does
+            not apply when DHCP is enabled through `default_dhcp`.
+            When default-route acceptance is enabled,
+            `mgmt_gateway` and `mgmt_destination_networks` are ignored.
+
+            Default value: `True`
+            """
+
+            if TYPE_CHECKING:
+
+                def __init__(self, *, default_dhcp: bool | UndefinedType = Undefined, dhcp_accept_default_route: bool | UndefinedType = Undefined) -> None:
+                    """
+                    Ipv4.
+
+
+                    Subclass of AvdModel.
+
+                    Args:
+                        default_dhcp:
+                           Use DHCP (Dynamic Host Configuration Protocol) for IPv4 management addressing when the node's
+                           `mgmt_ip` is unset.
+                           An explicit node `mgmt_ip`, including `dhcp`, takes precedence.
+                        dhcp_accept_default_route:
+                           Accept the default route learned through DHCP.
+                           When node `mgmt_ip` is set to `dhcp`, this also
+                           requires `avd_design_future.accept_dhcp_default_route_for_mgmt_ip_dhcp: true`.
+                           That requirement does
+                           not apply when DHCP is enabled through `default_dhcp`.
+                           When default-route acceptance is enabled,
+                           `mgmt_gateway` and `mgmt_destination_networks` are ignored.
+
+                    """
+
+        class Ipv6(AvdModel):
+            """Subclass of AvdModel."""
+
+            _fields: ClassVar[dict] = {
+                "default_auto_config": {"type": bool, "default": False},
+                "auto_config_accept_default_route": {"type": bool, "default": True},
+            }
+            default_auto_config: bool
+            """
+            Use SLAAC (Stateless Address Auto-Configuration) for IPv6 management addressing when the node's
+            `ipv6_mgmt_ip` is unset.
+            An explicit node `ipv6_mgmt_ip`, including `auto-config`, takes precedence.
+
+            Default value: `False`
+            """
+            auto_config_accept_default_route: bool
+            """
+            Accept the default route and honor route preferences from Router Advertisements when using SLAAC.
+            When node `ipv6_mgmt_ip` is set to `auto-config`, this also requires
+            `avd_design_future.accept_ra_default_route_for_ipv6_mgmt_ip_auto_config: true`.
+            That requirement
+            does not apply when SLAAC is enabled through `default_auto_config`.
+            When default-route acceptance is
+            enabled, `ipv6_mgmt_gateway` and `ipv6_mgmt_destination_networks` are ignored.
+
+            Default value: `True`
+            """
+
+            if TYPE_CHECKING:
+
+                def __init__(
+                    self, *, default_auto_config: bool | UndefinedType = Undefined, auto_config_accept_default_route: bool | UndefinedType = Undefined
+                ) -> None:
+                    """
+                    Ipv6.
+
+
+                    Subclass of AvdModel.
+
+                    Args:
+                        default_auto_config:
+                           Use SLAAC (Stateless Address Auto-Configuration) for IPv6 management addressing when the node's
+                           `ipv6_mgmt_ip` is unset.
+                           An explicit node `ipv6_mgmt_ip`, including `auto-config`, takes precedence.
+                        auto_config_accept_default_route:
+                           Accept the default route and honor route preferences from Router Advertisements when using SLAAC.
+                           When node `ipv6_mgmt_ip` is set to `auto-config`, this also requires
+                           `avd_design_future.accept_ra_default_route_for_ipv6_mgmt_ip_auto_config: true`.
+                           That requirement
+                           does not apply when SLAAC is enabled through `default_auto_config`.
+                           When default-route acceptance is
+                           enabled, `ipv6_mgmt_gateway` and `ipv6_mgmt_destination_networks` are ignored.
+
+                    """
+
+        _fields: ClassVar[dict] = {
+            "profile": {"type": str},
+            "parent_profile": {"type": str},
+            "description": {"type": str, "default": "OOB_MANAGEMENT"},
+            "vrf": {"type": str, "default": "MGMT"},
+            "vrf_routing": {"type": bool, "default": False},
+            "interface": {"type": str, "default": "Management1"},
+            "shutdown": {"type": str, "default": "false"},
+            "lldp": {"type": Lldp},
+            "ipv4": {"type": Ipv4},
+            "ipv6": {"type": Ipv6},
+        }
+        profile: str
+        """Management interface settings profile name."""
+        parent_profile: str | None
+        """
+        Inherit settings from a parent profile defined under `mgmt_interface_settings_profiles`.
+        The
+        settings from this profile override settings inherited from the parent profile.
+        """
+        description: str
+        """
+        Interface description configured on the management interface.
+
+        Default value: `"OOB_MANAGEMENT"`
+        """
+        vrf: str
+        """
+        VRF name used for the management interface.
+
+        Default value: `"MGMT"`
+        """
+        vrf_routing: bool
+        """
+        Enable IP routing in the management VRF.
+
+        Default value: `False`
+        """
+        interface: str
+        """
+        Name of the management interface (e.g. Management0, Management1).
+
+        Default value: `"Management1"`
+        """
+        shutdown: Shutdown
+        """
+        Control the management interface shutdown state.
+        - "true": Always shut down the interface, even when
+        management addressing is configured.
+        - "false": Configure "no shutdown" when management addressing
+        is configured; otherwise, generate no interface configuration.
+        - "auto": Configure "no shutdown"
+        when management addressing is configured; otherwise, shut down the interface.
+        Management addressing
+        is determined by node `mgmt_ip` or `ipv6_mgmt_ip`, including DHCP and SLAAC.
+        When shutting down an
+        interface without node management addressing, only its name and shutdown state are configured.
+
+        Default value: `"false"`
+        """
+        lldp: Lldp
+        """
+        LLDP settings for the management interface.
+
+        Subclass of AvdModel.
+        """
+        ipv4: Ipv4
+        """Subclass of AvdModel."""
+        ipv6: Ipv6
+        """Subclass of AvdModel."""
+
+        if TYPE_CHECKING:
+
+            def __init__(
+                self,
+                *,
+                profile: str | UndefinedType = Undefined,
+                parent_profile: str | UndefinedType | None = Undefined,
+                description: str | UndefinedType = Undefined,
+                vrf: str | UndefinedType = Undefined,
+                vrf_routing: bool | UndefinedType = Undefined,
+                interface: str | UndefinedType = Undefined,
+                shutdown: Shutdown | UndefinedType = Undefined,
+                lldp: Lldp | UndefinedType = Undefined,
+                ipv4: Ipv4 | UndefinedType = Undefined,
+                ipv6: Ipv6 | UndefinedType = Undefined,
+            ) -> None:
+                """
+                MgmtInterfaceSettingsProfilesItem.
+
+
+                Subclass of AvdModel.
+
+                Args:
+                    profile: Management interface settings profile name.
+                    parent_profile:
+                       Inherit settings from a parent profile defined under `mgmt_interface_settings_profiles`.
+                       The
+                       settings from this profile override settings inherited from the parent profile.
+                    description: Interface description configured on the management interface.
+                    vrf: VRF name used for the management interface.
+                    vrf_routing: Enable IP routing in the management VRF.
+                    interface: Name of the management interface (e.g. Management0, Management1).
+                    shutdown:
+                       Control the management interface shutdown state.
+                       - "true": Always shut down the interface, even when
+                       management addressing is configured.
+                       - "false": Configure "no shutdown" when management addressing
+                       is configured; otherwise, generate no interface configuration.
+                       - "auto": Configure "no shutdown"
+                       when management addressing is configured; otherwise, shut down the interface.
+                       Management addressing
+                       is determined by node `mgmt_ip` or `ipv6_mgmt_ip`, including DHCP and SLAAC.
+                       When shutting down an
+                       interface without node management addressing, only its name and shutdown state are configured.
+                    lldp:
+                       LLDP settings for the management interface.
+
+                       Subclass of AvdModel.
+                    ipv4: Subclass of AvdModel.
+                    ipv6: Subclass of AvdModel.
+
+                """
+
+    class MgmtInterfaceSettingsProfiles(AvdIndexedList[str, MgmtInterfaceSettingsProfilesItem]):
+        """
+        Subclass of AvdIndexedList with `MgmtInterfaceSettingsProfilesItem` items. Primary key is `profile`
+        (`str`).
+        """
+
+        _primary_key: ClassVar[str] = "profile"
+
+    MgmtInterfaceSettingsProfiles._item_type = MgmtInterfaceSettingsProfilesItem
 
     class MlagIbgpPeeringVrfs(AvdModel):
         """Subclass of AvdModel."""
@@ -64837,6 +65146,7 @@ class EosDesigns(EosDesignsRootModel):
                         "digital_twin": {"type": DigitalTwin},
                         "validation_profile": {"type": str},
                         "aaa_settings_profile": {"type": str},
+                        "mgmt_interface_settings_profile": {"type": str},
                         "cv_settings_profile": {"type": str},
                         "dns_settings_profile": {"type": str},
                         "ntp_settings_profile": {"type": str},
@@ -65836,6 +66146,14 @@ class EosDesigns(EosDesignsRootModel):
                     The selected profile settings will be merged over the general
                     `aaa_settings`.
                     """
+                    mgmt_interface_settings_profile: str | None
+                    """
+                    Name of the management interface settings profile to apply to this device.
+                    The profile must be
+                    defined under `mgmt_interface_settings_profiles`.
+                    The selected profile settings will be merged over
+                    the general `mgmt_interface_settings`.
+                    """
                     cv_settings_profile: str | None
                     """
                     Name of the CloudVision settings profile to apply to this device.
@@ -65995,6 +66313,7 @@ class EosDesigns(EosDesignsRootModel):
                             digital_twin: DigitalTwin | UndefinedType = Undefined,
                             validation_profile: str | UndefinedType | None = Undefined,
                             aaa_settings_profile: str | UndefinedType | None = Undefined,
+                            mgmt_interface_settings_profile: str | UndefinedType | None = Undefined,
                             cv_settings_profile: str | UndefinedType | None = Undefined,
                             dns_settings_profile: str | UndefinedType | None = Undefined,
                             ntp_settings_profile: str | UndefinedType | None = Undefined,
@@ -66717,6 +67036,12 @@ class EosDesigns(EosDesignsRootModel):
                                    `aaa_settings_profiles`.
                                    The selected profile settings will be merged over the general
                                    `aaa_settings`.
+                                mgmt_interface_settings_profile:
+                                   Name of the management interface settings profile to apply to this device.
+                                   The profile must be
+                                   defined under `mgmt_interface_settings_profiles`.
+                                   The selected profile settings will be merged over
+                                   the general `mgmt_interface_settings`.
                                 cv_settings_profile:
                                    Name of the CloudVision settings profile to apply to this device.
                                    The profile must be defined under
@@ -70727,6 +71052,7 @@ class EosDesigns(EosDesignsRootModel):
                             "digital_twin": {"type": DigitalTwin},
                             "validation_profile": {"type": str},
                             "aaa_settings_profile": {"type": str},
+                            "mgmt_interface_settings_profile": {"type": str},
                             "cv_settings_profile": {"type": str},
                             "dns_settings_profile": {"type": str},
                             "ntp_settings_profile": {"type": str},
@@ -71736,6 +72062,14 @@ class EosDesigns(EosDesignsRootModel):
                         The selected profile settings will be merged over the general
                         `aaa_settings`.
                         """
+                        mgmt_interface_settings_profile: str | None
+                        """
+                        Name of the management interface settings profile to apply to this device.
+                        The profile must be
+                        defined under `mgmt_interface_settings_profiles`.
+                        The selected profile settings will be merged over
+                        the general `mgmt_interface_settings`.
+                        """
                         cv_settings_profile: str | None
                         """
                         Name of the CloudVision settings profile to apply to this device.
@@ -71897,6 +72231,7 @@ class EosDesigns(EosDesignsRootModel):
                                 digital_twin: DigitalTwin | UndefinedType = Undefined,
                                 validation_profile: str | UndefinedType | None = Undefined,
                                 aaa_settings_profile: str | UndefinedType | None = Undefined,
+                                mgmt_interface_settings_profile: str | UndefinedType | None = Undefined,
                                 cv_settings_profile: str | UndefinedType | None = Undefined,
                                 dns_settings_profile: str | UndefinedType | None = Undefined,
                                 ntp_settings_profile: str | UndefinedType | None = Undefined,
@@ -72626,6 +72961,12 @@ class EosDesigns(EosDesignsRootModel):
                                        `aaa_settings_profiles`.
                                        The selected profile settings will be merged over the general
                                        `aaa_settings`.
+                                    mgmt_interface_settings_profile:
+                                       Name of the management interface settings profile to apply to this device.
+                                       The profile must be
+                                       defined under `mgmt_interface_settings_profiles`.
+                                       The selected profile settings will be merged over
+                                       the general `mgmt_interface_settings`.
                                     cv_settings_profile:
                                        Name of the CloudVision settings profile to apply to this device.
                                        The profile must be defined under
@@ -76552,6 +76893,7 @@ class EosDesigns(EosDesignsRootModel):
                         "digital_twin": {"type": DigitalTwin},
                         "validation_profile": {"type": str},
                         "aaa_settings_profile": {"type": str},
+                        "mgmt_interface_settings_profile": {"type": str},
                         "cv_settings_profile": {"type": str},
                         "dns_settings_profile": {"type": str},
                         "ntp_settings_profile": {"type": str},
@@ -77564,6 +77906,14 @@ class EosDesigns(EosDesignsRootModel):
                     The selected profile settings will be merged over the general
                     `aaa_settings`.
                     """
+                    mgmt_interface_settings_profile: str | None
+                    """
+                    Name of the management interface settings profile to apply to this device.
+                    The profile must be
+                    defined under `mgmt_interface_settings_profiles`.
+                    The selected profile settings will be merged over
+                    the general `mgmt_interface_settings`.
+                    """
                     cv_settings_profile: str | None
                     """
                     Name of the CloudVision settings profile to apply to this device.
@@ -77725,6 +78075,7 @@ class EosDesigns(EosDesignsRootModel):
                             digital_twin: DigitalTwin | UndefinedType = Undefined,
                             validation_profile: str | UndefinedType | None = Undefined,
                             aaa_settings_profile: str | UndefinedType | None = Undefined,
+                            mgmt_interface_settings_profile: str | UndefinedType | None = Undefined,
                             cv_settings_profile: str | UndefinedType | None = Undefined,
                             dns_settings_profile: str | UndefinedType | None = Undefined,
                             ntp_settings_profile: str | UndefinedType | None = Undefined,
@@ -78456,6 +78807,12 @@ class EosDesigns(EosDesignsRootModel):
                                    `aaa_settings_profiles`.
                                    The selected profile settings will be merged over the general
                                    `aaa_settings`.
+                                mgmt_interface_settings_profile:
+                                   Name of the management interface settings profile to apply to this device.
+                                   The profile must be
+                                   defined under `mgmt_interface_settings_profiles`.
+                                   The selected profile settings will be merged over
+                                   the general `mgmt_interface_settings`.
                                 cv_settings_profile:
                                    Name of the CloudVision settings profile to apply to this device.
                                    The profile must be defined under
@@ -82457,6 +82814,7 @@ class EosDesigns(EosDesignsRootModel):
                         "digital_twin": {"type": DigitalTwin},
                         "validation_profile": {"type": str},
                         "aaa_settings_profile": {"type": str},
+                        "mgmt_interface_settings_profile": {"type": str},
                         "cv_settings_profile": {"type": str},
                         "dns_settings_profile": {"type": str},
                         "ntp_settings_profile": {"type": str},
@@ -83466,6 +83824,14 @@ class EosDesigns(EosDesignsRootModel):
                     The selected profile settings will be merged over the general
                     `aaa_settings`.
                     """
+                    mgmt_interface_settings_profile: str | None
+                    """
+                    Name of the management interface settings profile to apply to this device.
+                    The profile must be
+                    defined under `mgmt_interface_settings_profiles`.
+                    The selected profile settings will be merged over
+                    the general `mgmt_interface_settings`.
+                    """
                     cv_settings_profile: str | None
                     """
                     Name of the CloudVision settings profile to apply to this device.
@@ -83627,6 +83993,7 @@ class EosDesigns(EosDesignsRootModel):
                             digital_twin: DigitalTwin | UndefinedType = Undefined,
                             validation_profile: str | UndefinedType | None = Undefined,
                             aaa_settings_profile: str | UndefinedType | None = Undefined,
+                            mgmt_interface_settings_profile: str | UndefinedType | None = Undefined,
                             cv_settings_profile: str | UndefinedType | None = Undefined,
                             dns_settings_profile: str | UndefinedType | None = Undefined,
                             ntp_settings_profile: str | UndefinedType | None = Undefined,
@@ -84356,6 +84723,12 @@ class EosDesigns(EosDesignsRootModel):
                                    `aaa_settings_profiles`.
                                    The selected profile settings will be merged over the general
                                    `aaa_settings`.
+                                mgmt_interface_settings_profile:
+                                   Name of the management interface settings profile to apply to this device.
+                                   The profile must be
+                                   defined under `mgmt_interface_settings_profiles`.
+                                   The selected profile settings will be merged over
+                                   the general `mgmt_interface_settings`.
                                 cv_settings_profile:
                                    Name of the CloudVision settings profile to apply to this device.
                                    The profile must be defined under
@@ -105060,6 +105433,7 @@ class EosDesigns(EosDesignsRootModel):
                         "digital_twin": {"type": DigitalTwin},
                         "validation_profile": {"type": str},
                         "aaa_settings_profile": {"type": str},
+                        "mgmt_interface_settings_profile": {"type": str},
                         "cv_settings_profile": {"type": str},
                         "dns_settings_profile": {"type": str},
                         "ntp_settings_profile": {"type": str},
@@ -106059,6 +106433,14 @@ class EosDesigns(EosDesignsRootModel):
                     The selected profile settings will be merged over the general
                     `aaa_settings`.
                     """
+                    mgmt_interface_settings_profile: str | None
+                    """
+                    Name of the management interface settings profile to apply to this device.
+                    The profile must be
+                    defined under `mgmt_interface_settings_profiles`.
+                    The selected profile settings will be merged over
+                    the general `mgmt_interface_settings`.
+                    """
                     cv_settings_profile: str | None
                     """
                     Name of the CloudVision settings profile to apply to this device.
@@ -106218,6 +106600,7 @@ class EosDesigns(EosDesignsRootModel):
                             digital_twin: DigitalTwin | UndefinedType = Undefined,
                             validation_profile: str | UndefinedType | None = Undefined,
                             aaa_settings_profile: str | UndefinedType | None = Undefined,
+                            mgmt_interface_settings_profile: str | UndefinedType | None = Undefined,
                             cv_settings_profile: str | UndefinedType | None = Undefined,
                             dns_settings_profile: str | UndefinedType | None = Undefined,
                             ntp_settings_profile: str | UndefinedType | None = Undefined,
@@ -106940,6 +107323,12 @@ class EosDesigns(EosDesignsRootModel):
                                    `aaa_settings_profiles`.
                                    The selected profile settings will be merged over the general
                                    `aaa_settings`.
+                                mgmt_interface_settings_profile:
+                                   Name of the management interface settings profile to apply to this device.
+                                   The profile must be
+                                   defined under `mgmt_interface_settings_profiles`.
+                                   The selected profile settings will be merged over
+                                   the general `mgmt_interface_settings`.
                                 cv_settings_profile:
                                    Name of the CloudVision settings profile to apply to this device.
                                    The profile must be defined under
@@ -110950,6 +111339,7 @@ class EosDesigns(EosDesignsRootModel):
                             "digital_twin": {"type": DigitalTwin},
                             "validation_profile": {"type": str},
                             "aaa_settings_profile": {"type": str},
+                            "mgmt_interface_settings_profile": {"type": str},
                             "cv_settings_profile": {"type": str},
                             "dns_settings_profile": {"type": str},
                             "ntp_settings_profile": {"type": str},
@@ -111959,6 +112349,14 @@ class EosDesigns(EosDesignsRootModel):
                         The selected profile settings will be merged over the general
                         `aaa_settings`.
                         """
+                        mgmt_interface_settings_profile: str | None
+                        """
+                        Name of the management interface settings profile to apply to this device.
+                        The profile must be
+                        defined under `mgmt_interface_settings_profiles`.
+                        The selected profile settings will be merged over
+                        the general `mgmt_interface_settings`.
+                        """
                         cv_settings_profile: str | None
                         """
                         Name of the CloudVision settings profile to apply to this device.
@@ -112120,6 +112518,7 @@ class EosDesigns(EosDesignsRootModel):
                                 digital_twin: DigitalTwin | UndefinedType = Undefined,
                                 validation_profile: str | UndefinedType | None = Undefined,
                                 aaa_settings_profile: str | UndefinedType | None = Undefined,
+                                mgmt_interface_settings_profile: str | UndefinedType | None = Undefined,
                                 cv_settings_profile: str | UndefinedType | None = Undefined,
                                 dns_settings_profile: str | UndefinedType | None = Undefined,
                                 ntp_settings_profile: str | UndefinedType | None = Undefined,
@@ -112849,6 +113248,12 @@ class EosDesigns(EosDesignsRootModel):
                                        `aaa_settings_profiles`.
                                        The selected profile settings will be merged over the general
                                        `aaa_settings`.
+                                    mgmt_interface_settings_profile:
+                                       Name of the management interface settings profile to apply to this device.
+                                       The profile must be
+                                       defined under `mgmt_interface_settings_profiles`.
+                                       The selected profile settings will be merged over
+                                       the general `mgmt_interface_settings`.
                                     cv_settings_profile:
                                        Name of the CloudVision settings profile to apply to this device.
                                        The profile must be defined under
@@ -116775,6 +117180,7 @@ class EosDesigns(EosDesignsRootModel):
                         "digital_twin": {"type": DigitalTwin},
                         "validation_profile": {"type": str},
                         "aaa_settings_profile": {"type": str},
+                        "mgmt_interface_settings_profile": {"type": str},
                         "cv_settings_profile": {"type": str},
                         "dns_settings_profile": {"type": str},
                         "ntp_settings_profile": {"type": str},
@@ -117787,6 +118193,14 @@ class EosDesigns(EosDesignsRootModel):
                     The selected profile settings will be merged over the general
                     `aaa_settings`.
                     """
+                    mgmt_interface_settings_profile: str | None
+                    """
+                    Name of the management interface settings profile to apply to this device.
+                    The profile must be
+                    defined under `mgmt_interface_settings_profiles`.
+                    The selected profile settings will be merged over
+                    the general `mgmt_interface_settings`.
+                    """
                     cv_settings_profile: str | None
                     """
                     Name of the CloudVision settings profile to apply to this device.
@@ -117948,6 +118362,7 @@ class EosDesigns(EosDesignsRootModel):
                             digital_twin: DigitalTwin | UndefinedType = Undefined,
                             validation_profile: str | UndefinedType | None = Undefined,
                             aaa_settings_profile: str | UndefinedType | None = Undefined,
+                            mgmt_interface_settings_profile: str | UndefinedType | None = Undefined,
                             cv_settings_profile: str | UndefinedType | None = Undefined,
                             dns_settings_profile: str | UndefinedType | None = Undefined,
                             ntp_settings_profile: str | UndefinedType | None = Undefined,
@@ -118679,6 +119094,12 @@ class EosDesigns(EosDesignsRootModel):
                                    `aaa_settings_profiles`.
                                    The selected profile settings will be merged over the general
                                    `aaa_settings`.
+                                mgmt_interface_settings_profile:
+                                   Name of the management interface settings profile to apply to this device.
+                                   The profile must be
+                                   defined under `mgmt_interface_settings_profiles`.
+                                   The selected profile settings will be merged over
+                                   the general `mgmt_interface_settings`.
                                 cv_settings_profile:
                                    Name of the CloudVision settings profile to apply to this device.
                                    The profile must be defined under
@@ -122680,6 +123101,7 @@ class EosDesigns(EosDesignsRootModel):
                         "digital_twin": {"type": DigitalTwin},
                         "validation_profile": {"type": str},
                         "aaa_settings_profile": {"type": str},
+                        "mgmt_interface_settings_profile": {"type": str},
                         "cv_settings_profile": {"type": str},
                         "dns_settings_profile": {"type": str},
                         "ntp_settings_profile": {"type": str},
@@ -123689,6 +124111,14 @@ class EosDesigns(EosDesignsRootModel):
                     The selected profile settings will be merged over the general
                     `aaa_settings`.
                     """
+                    mgmt_interface_settings_profile: str | None
+                    """
+                    Name of the management interface settings profile to apply to this device.
+                    The profile must be
+                    defined under `mgmt_interface_settings_profiles`.
+                    The selected profile settings will be merged over
+                    the general `mgmt_interface_settings`.
+                    """
                     cv_settings_profile: str | None
                     """
                     Name of the CloudVision settings profile to apply to this device.
@@ -123850,6 +124280,7 @@ class EosDesigns(EosDesignsRootModel):
                             digital_twin: DigitalTwin | UndefinedType = Undefined,
                             validation_profile: str | UndefinedType | None = Undefined,
                             aaa_settings_profile: str | UndefinedType | None = Undefined,
+                            mgmt_interface_settings_profile: str | UndefinedType | None = Undefined,
                             cv_settings_profile: str | UndefinedType | None = Undefined,
                             dns_settings_profile: str | UndefinedType | None = Undefined,
                             ntp_settings_profile: str | UndefinedType | None = Undefined,
@@ -124579,6 +125010,12 @@ class EosDesigns(EosDesignsRootModel):
                                    `aaa_settings_profiles`.
                                    The selected profile settings will be merged over the general
                                    `aaa_settings`.
+                                mgmt_interface_settings_profile:
+                                   Name of the management interface settings profile to apply to this device.
+                                   The profile must be
+                                   defined under `mgmt_interface_settings_profiles`.
+                                   The selected profile settings will be merged over
+                                   the general `mgmt_interface_settings`.
                                 cv_settings_profile:
                                    Name of the CloudVision settings profile to apply to this device.
                                    The profile must be defined under
@@ -124893,6 +125330,7 @@ class EosDesigns(EosDesignsRootModel):
         "mgmt_interface": {"type": str, "default": "Management1"},
         "mgmt_interface_description": {"type": str, "default": "OOB_MANAGEMENT"},
         "mgmt_interface_settings": {"type": MgmtInterfaceSettings},
+        "mgmt_interface_settings_profiles": {"type": MgmtInterfaceSettingsProfiles},
         "mgmt_interface_vrf": {"type": str, "default": "MGMT"},
         "mgmt_vrf_routing": {"type": bool, "default": False},
         "mlag_bgp_peer_description": {"type": str, "default": "{mlag_peer}_{peer_interface}"},
@@ -127325,6 +127763,17 @@ class EosDesigns(EosDesignsRootModel):
 
     Subclass of AvdModel.
     """
+    mgmt_interface_settings_profiles: MgmtInterfaceSettingsProfiles
+    """
+    List of management interface settings profiles that can be applied to devices using
+    `mgmt_interface_settings_profile` under node or device definitions.
+    Profiles support inheritance
+    using `parent_profile`, allowing common management interface settings to be shared and selectively
+    overridden per profile.
+
+    Subclass of AvdIndexedList with `MgmtInterfaceSettingsProfilesItem` items.
+    Primary key is `profile` (`str`).
+    """
     mgmt_interface_vrf: str
     """
     OOB Management VRF.
@@ -128482,6 +128931,7 @@ class EosDesigns(EosDesignsRootModel):
             mgmt_interface: str | UndefinedType = Undefined,
             mgmt_interface_description: str | UndefinedType = Undefined,
             mgmt_interface_settings: MgmtInterfaceSettings | UndefinedType = Undefined,
+            mgmt_interface_settings_profiles: MgmtInterfaceSettingsProfiles | UndefinedType = Undefined,
             mgmt_interface_vrf: str | UndefinedType = Undefined,
             mgmt_vrf_routing: bool | UndefinedType = Undefined,
             mlag_bgp_peer_description: str | UndefinedType = Undefined,
@@ -129556,6 +130006,15 @@ class EosDesigns(EosDesignsRootModel):
                    variables where applicable.
 
                    Subclass of AvdModel.
+                mgmt_interface_settings_profiles:
+                   List of management interface settings profiles that can be applied to devices using
+                   `mgmt_interface_settings_profile` under node or device definitions.
+                   Profiles support inheritance
+                   using `parent_profile`, allowing common management interface settings to be shared and selectively
+                   overridden per profile.
+
+                   Subclass of AvdIndexedList with `MgmtInterfaceSettingsProfilesItem` items.
+                   Primary key is `profile` (`str`).
                 mgmt_interface_vrf: OOB Management VRF.
                 mgmt_vrf_routing: Configure IP routing for the OOB Management VRF.
                 mlag_bgp_peer_description:
