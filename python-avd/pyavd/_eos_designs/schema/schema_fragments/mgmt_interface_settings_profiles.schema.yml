@@ -1,0 +1,33 @@
+# Copyright (c) 2026 Arista Networks, Inc.
+# Use of this source code is governed by the Apache License 2.0
+# that can be found in the LICENSE file.
+# yaml-language-server: $schema=../../../_schema/avd_meta_schema.json
+# Line above is used by RedHat's YAML Schema vscode extension
+# Use Ctrl + Space to get suggestions for every field. Autocomplete will pop up after typing 2 letters.
+type: dict
+keys:
+  mgmt_interface_settings_profiles:
+    documentation_options:
+      table: management-interface-settings-profiles
+    type: list
+    primary_key: profile
+    description: |-
+      List of management interface settings profiles that can be applied to devices using `mgmt_interface_settings_profile` under node or device definitions.
+      Profiles support inheritance using `parent_profile`, allowing common management interface settings to be shared and selectively overridden per profile.
+    items:
+      type: dict
+      documentation_options:
+        table: management-interface-settings-profiles
+      $ref: "eos_designs#/keys/mgmt_interface_settings"
+      keys:
+        profile:
+          type: str
+          min_length: 1
+          required: true
+          description: Management interface settings profile name.
+        parent_profile:
+          type: str
+          min_length: 1
+          description: |-
+            Inherit settings from a parent profile defined under `mgmt_interface_settings_profiles`.
+            The settings from this profile override settings inherited from the parent profile.
